@@ -10,4 +10,7 @@ const icons={
 };
 const regions={arms:'arms',shoulders:'shoulders',chest:'torso',back:'torso',core:'core',spine:'core',abdominals:'core',hips:'hips',glutes:'hips',legs:'legs',knees:'legs',calves:'legs',feet:'legs','full body':'full','full-body':'full'};
 export function iconKey(e){const primary=String(e.body_regions?.[0]||'').trim().toLowerCase();const key=regions[primary]||'full';return key==='legs'&&/\bchair squat\b/i.test(e.name||'')?'chair':key;}
-export function exerciseIcon(e){const key=iconKey(e),[color,path]=icons[key];return `<span class="thumb region-icon" style="background:${color}" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;}
+export function exerciseIcon(e){return iconMarkup(iconKey(e));}
+export function iconMarkup(key){const [color,path]=icons[key]||icons.full;return `<span class="thumb region-icon" style="background:${color}" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;}
+
+export const legendItems=Object.entries({arms:"Arms",shoulders:"Shoulders",torso:"Chest & back",core:"Core & spine",hips:"Hips & glutes",legs:"Legs",full:"Full body / other",chair:"Chair exercise (legs)"});
